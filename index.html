@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Masmorra do Aventureiro — Mini Roguelike | Wandrey Warley</title>
+<meta name="description" content="Mini roguelike 2D jogável no navegador: explore masmorras geradas proceduralmente, derrote inimigos, colete tesouros e sobreviva a cada nível. Projeto de portfólio de Wandrey Warley.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game" width="960" height="600"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-left">
+        <div class="hud-title">⚔️ Masmorra do Aventureiro</div>
+        <div class="hp-bar"><div id="hp-fill"></div><span id="hp-text">100 / 100</span></div>
+      </div>
+      <div class="hud-right">
+        <span>⭐ <b id="score">0</b></span>
+        <span>🗺️ Nível <b id="level">1</b></span>
+        <span>💀 <b id="kills">0</b></span>
+        <span>👾 <b id="enemies-left">0</b></span>
+        <span id="powerup-badge" class="hidden">💪 Poder x2 <b id="powerup-time">0s</b></span>
+        <button id="mute-btn" type="button" title="Som">🔊</button>
+        <button id="pause-btn" type="button" title="Pausar (P)">⏸️</button>
+      </div>
+    </div>
+
+    <!-- Controles de toque -->
+    <div id="touch-controls">
+      <div id="joystick"><div id="joystick-knob"></div></div>
+      <button id="attack-btn" type="button">⚔️</button>
+    </div>
+
+    <!-- Tela inicial -->
+    <div id="menu-screen" class="overlay">
+      <h1>⚔️ Masmorra do Aventureiro</h1>
+      <p class="subtitle">Um mini roguelike 2D — cada masmorra é diferente!</p>
+      <div class="howto">
+        <p><b>Mover:</b> WASD ou setas <span class="touch-only">(ou o joystick no celular)</span></p>
+        <p><b>Atacar:</b> Espaço ou clique no jogo <span class="touch-only">(ou o botão ⚔️)</span></p>
+        <p><b>Pausar:</b> P &nbsp;•&nbsp; <b>Reiniciar:</b> Enter</p>
+        <p>Derrote todos os inimigos para avançar de nível. Colete 🪙 moedas, ❤️ vida e 💪 poder. Cuidado: a cada nível os monstros ficam mais fortes e rápidos!</p>
+      </div>
+      <button id="start-btn" type="button" class="big-btn">▶ Jogar</button>
+      <p class="credit">Projeto de portfólio — Wandrey Warley · Canvas 2D + JavaScript puro</p>
+    </div>
+
+    <!-- Nível completo -->
+    <div id="level-screen" class="overlay hidden">
+      <h1>🏆 Nível completo!</h1>
+      <p id="level-summary"></p>
+      <button id="next-level-btn" type="button" class="big-btn">Próximo nível ▶</button>
+    </div>
+
+    <!-- Game over -->
+    <div id="gameover-screen" class="overlay hidden">
+      <h1>💀 Fim de jogo</h1>
+      <p id="gameover-summary"></p>
+      <p id="best-score"></p>
+      <button id="restart-btn" type="button" class="big-btn">↻ Jogar de novo</button>
+    </div>
+
+    <div id="toast"></div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
